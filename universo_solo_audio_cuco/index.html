@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b18">
+  <title>Un universo para ti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <canvas id="burst" aria-hidden="true"></canvas>
+  <main id="app">
+    <section id="passwordScreen" class="screen password-screen active">
+      <div class="lock-card">
+        <div class="tiny-orbit">✦</div>
+        <p class="eyebrow">UN PEQUEÑO UNIVERSO PARA TI</p>
+        <h1>¿Lista para entrar?</h1>
+        <p class="muted">Hay un lugar especial que preparé para ti.</p>
+        <form id="passwordForm">
+          <input id="passwordInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Contraseña" autocomplete="off">
+          <button class="primary-button" type="submit">Entrar a nuestro universo <span>✦</span></button>
+          <p id="passwordError" class="error-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="introScreen" class="screen intro-screen">
+      <p class="eyebrow">LLEGÓ ALGO PARA TI</p>
+      <h1>Tengo algo<br><em>para ti.</em></h1>
+      <button class="envelope" id="introEnv" type="button"><span class="wax">♥</span><small>Toca para abrir</small></button>
+    </section>
+
+    <section id="homeScreen" class="screen home-screen">
+      <header class="topbar">
+        <div class="brand-mark">✦ <span>NUESTRO UNIVERSO</span></div>
+        <button class="small-heart" type="button" aria-label="Un corazón">♥</button>
+      </header>
+      <div class="home-content">
+        <p class="eyebrow">HECHO CON MUCHO CARIÑO</p>
+        <h1>Un universo<br><em>para ti.</em></h1>
+        <p class="home-copy">Cada estrella guarda un recuerdo,<br>cada rincón tiene algo que decirte.</p>
+        <div class="menu-grid">
+          <button class="menu-card galaxy-card" data-view="galaxy" type="button">
+            <span class="menu-icon">✧</span><span class="menu-title">Nuestra galaxia</span><small>Un universo de estrellas</small>
+          </button>
+<button class="menu-card music-card" data-view="music" type="button">
+            <span class="menu-icon">♫</span><span class="menu-title">Canciones para ti</span><small>Melodías que me recuerdan a ti</small>
+          </button>
+          <button class="menu-card letter-card" data-view="letter" type="button">
+            <span class="menu-icon">♡</span><span class="menu-title">Una carta</span><small>Unas palabras para ti</small>
+          </button>
+        </div>
+      </div>
+      <footer class="home-footer">HECHO PARA ALGUIEN MUY ESPECIAL <span>♥</span></footer>
+    </section>
+
+    <section id="galaxyScreen" class="screen content-screen">
+      <header class="section-header">
+        <button class="back-button" data-view="home" type="button">← <span>Menú</span></button>
+        <div class="section-brand">✦ NUESTRA GALAXIA</div>
+        <span class="header-spacer"></span>
+      </header>
+      <div class="section-intro">
+        <p class="eyebrow">EN ALGÚN LUGAR DEL UNIVERSO</p>
+        <h2>Mi lugar favorito<br><em>está contigo.</em></h2>
+      </div>
+      <div class="galaxy-stage">
+        <canvas id="galaxyCanvas" aria-hidden="true"></canvas>
+        <div class="galaxy-nebula"></div>
+        <div class="galaxy-ring ring-a"></div>
+        <div class="galaxy-ring ring-b"></div>
+        <div class="galaxy-core"><span>✦</span></div>
+        <div class="heart-stars" aria-label="Corazón formado por estrellas"></div>
+        <div class="galaxy-caption">Te amo</div>
+        <div class="orbit-photo photo-a"><img src="fotos/foto-1.jpeg" alt="Recuerdo especial" onerror="this.style.display='none';this.parentElement.classList.add('empty-photo')"><span>♥</span></div>
+        <div class="orbit-photo photo-b"><img src="fotos/foto-2.jpeg" alt="Recuerdo especial" onerror="this.style.display='none';this.parentElement.classList.add('empty-photo')"><span>✦</span></div>
+        <div class="orbit-photo photo-c"><img src="fotos/foto-3.jpeg" alt="Recuerdo especial" onerror="this.style.display='none';this.parentElement.classList.add('empty-photo')"><span>♡</span></div>
+        <div class="orbit-photo photo-d"><img src="fotos/foto-4.jpeg" alt="Recuerdo especial" onerror="this.style.display='none';this.parentElement.classList.add('empty-photo')"><span>♥</span></div>
+        <p class="galaxy-note note-left">Mi estrella favorita</p>
+        <p class="galaxy-note note-right">Entre millones, tú.</p>
+      </div>
+      <p class="section-hint">Las estrellas siempre encuentran la forma de brillar. <span>✧</span></p>
+    </section>
+<section id="musicScreen" class="screen content-screen">
+      <header class="section-header">
+        <button class="back-button" data-view="home" type="button">← <span>Menú</span></button>
+        <div class="section-brand">♫ CANCIONES PARA TI</div>
+        <span class="header-spacer"></span>
+      </header>
+      <div class="section-intro">
+        <p class="eyebrow">UNA BANDA SONORA PARA NOSOTROS</p>
+        <h2>Si fueras una canción,<br><em>serías mi favorita.</em></h2>
+      </div>
+      <div class="music-layout">
+        <div class="cassette">
+          <div class="cassette-label">FOR YOU <span>♥</span></div>
+          <div class="cassette-window"><i></i><i></i></div>
+          <div class="cassette-bottom">SIDE A · LOVE MIX</div>
+        </div>
+        <div class="song-list">
+          <button class="song-row" type="button" data-song="0"><span class="song-number">01</span><span><b>Perfecta</b><small>Miranda!</small></span><span class="song-play">▶</span></button>
+          <button class="song-row" type="button" data-song="1"><span class="song-number">02</span><span><b>Lo que siento</b><small>Cuco</small></span><span class="song-play">▶</span></button>
+          <button class="song-row" type="button" data-song="2"><span class="song-number">03</span><span><b>Te esperaré</b><small>Julio Jaramillo</small></span><span class="song-play">▶</span></button>
+          <div class="liner"><b>LINER NOTES</b><p>Hice un mixtape para ti, de esos de casete. El lado A es lo que siento. El lado B es cuánto me gustas. Dale play.</p></div>
+        </div>
+      </div>
+      <div class="audio-player" aria-live="polite">
+        <p id="audioMessage">Selecciona una canción y coloca tus archivos MP3 en la carpeta <b>songs</b>.</p>
+        <audio id="localAudio" controls preload="none">
+          Tu navegador no puede reproducir audio HTML5.
+        </audio>
+      </div>
+      <div class="mini-player"><span class="equalizer">♫</span><span id="nowPlaying">Una canción para ti</span><span class="player-heart">♥</span></div>
+    </section>
+
+    <section id="letterScreen" class="screen content-screen">
+      <header class="section-header">
+        <button class="back-button" data-view="home" type="button">← <span>Menú</span></button>
+        <div class="section-brand">♡ UNA CARTA PARA TI</div>
+        <span class="header-spacer"></span>
+      </header>
+      <div class="letter-wrap">
+        <button class="envelope" id="envelope" type="button"><span class="wax">♥</span><small>Toca para abrir</small></button>
+        <div class="letter-paper">
+          <span class="letter-flower">✿</span>
+          <p class="eyebrow">PARA LA PERSONA MÁS ESPECIAL</p>
+          <h2>Para ti, <em>con cariño.</em></h2>
+          <div class="letter-body">
+            <p>Quiero que recuerdes lo especial que eres para mí. Entre tantas personas y tantos caminos, qué bonito ha sido coincidir contigo.</p>
+            <p>Gracias por cada sonrisa, cada conversación y cada pequeño momento que se ha convertido en un recuerdo que quiero guardar.</p>
+            <p>Si pudiera regalarte algo, sería la oportunidad de verte con mis ojos, para que entiendas lo increíble que eres.</p>
+          </div>
+          <p class="signature">Con todo mi cariño, <span>♥</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+UN UNIVERSO PARA TI — REPRODUCTOR SOLO DE AUDIO
+
+Las tres canciones ya están incluidas en la carpeta songs:
+- songs/perfecta.mp3 — Perfecta, Miranda!
+- songs/lo-que-siento.mp3 — Lo que siento, Cuco
+- songs/te-esperare.mp3 — Te esperaré, Julio Jaramillo
+
+No necesitas descargar ni agregar otros archivos de audio.
+Para probar, abre index.html. Para Netlify, sube todo el contenido de esta carpeta,
+incluida la carpeta songs.
+La reproducción comienza al pulsar una canción; el navegador puede bloquear
+la reproducción automática hasta que exista una interacción del usuario.
